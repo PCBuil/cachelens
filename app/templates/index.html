@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-xl shadow p-6">
+  <h1 class="text-2xl font-bold mb-2">Cloudflare Cache Inspector</h1>
+  <p class="text-slate-600 mb-6">Check cache status, TTL, and fixes for any public URL.</p>
+
+  <form method="post" action="/inspect" class="space-y-4">
+    <label class="block text-sm font-medium">URL</label>
+    <input name="url" type="text" placeholder="https://example.com/app.js" required class="w-full border rounded px-3 py-2">
+    <button class="bg-slate-900 text-white rounded px-4 py-2">Inspect</button>
+  </form>
+
+  <div class="mt-6 text-sm text-slate-600">
+    <p>CacheLens is free and unlimited.</p>
+    <p>Current token: <code>{{ token }}</code></p>
+    <p>Plan: <span class="text-emerald-700 font-semibold">Free Unlimited</span></p>
+    <p class="mt-2"><a href="/about" class="text-slate-900 underline">Learn how CacheLens works</a></p>
+  </div>
+</div>
+{% endblock %}

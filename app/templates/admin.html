@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-xl shadow p-6">
+  <h1 class="text-2xl font-bold mb-4">Admin Logs (Last 200)</h1>
+  <div class="overflow-x-auto border rounded">
+    <table class="min-w-full text-xs">
+      <thead class="bg-slate-100">
+        <tr>
+          <th class="text-left px-2 py-2">Time</th>
+          <th class="text-left px-2 py-2">Token</th>
+          <th class="text-left px-2 py-2">IP</th>
+          <th class="text-left px-2 py-2">URL</th>
+          <th class="text-left px-2 py-2">Status</th>
+          <th class="text-left px-2 py-2">CF</th>
+          <th class="text-left px-2 py-2">RAY</th>
+          <th class="text-left px-2 py-2">Age</th>
+          <th class="text-left px-2 py-2">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in logs %}
+          <tr class="border-t align-top">
+            <td class="px-2 py-2">{{ row.created_at }}</td>
+            <td class="px-2 py-2 font-mono">{{ row.token }}</td>
+            <td class="px-2 py-2">{{ row.ip }}</td>
+            <td class="px-2 py-2">{{ row.url }}</td>
+            <td class="px-2 py-2">{{ row.status }}</td>
+            <td class="px-2 py-2">{{ row.cf_cache_status }}</td>
+            <td class="px-2 py-2">{{ row.ray }}</td>
+            <td class="px-2 py-2">{{ row.age }}</td>
+            <td class="px-2 py-2">{{ row.notes }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

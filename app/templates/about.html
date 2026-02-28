@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-xl shadow p-6 space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold mb-2">About CacheLens</h1>
+    <p class="text-slate-600">
+      CacheLens is a Cloudflare cache diagnostics tool. Paste any public URL and get a report showing cache status,
+      TTL hints, response headers, and practical fixes to improve hit rate.
+    </p>
+  </div>
+
+  {% with slot=config.ADSENSE_SLOT_TOP %}
+    {% include "_adsense_unit.html" %}
+  {% endwith %}
+
+  <div class="grid md:grid-cols-2 gap-4 text-sm">
+    <div class="border rounded p-4">
+      <h2 class="font-semibold mb-2">What It Checks</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Cloudflare cache headers like <code>cf-cache-status</code> and <code>age</code></li>
+        <li>TTL signals from <code>Cache-Control</code> and related directives</li>
+        <li>Heuristics for HIT/MISS/BYPASS behavior</li>
+      </ul>
+    </div>
+    <div class="border rounded p-4">
+      <h2 class="font-semibold mb-2">Who It Helps</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Developers debugging edge cache misses</li>
+        <li>Site owners improving performance and origin load</li>
+        <li>Teams validating caching rules after deploys</li>
+      </ul>
+    </div>
+  </div>
+
+  {% with slot=config.ADSENSE_SLOT_MID %}
+    {% include "_adsense_unit.html" %}
+  {% endwith %}
+
+  <div class="border rounded p-4 text-sm space-y-2">
+    <h2 class="font-semibold">How To Enable Google AdSense</h2>
+    <p>Set these environment values and restart Apache:</p>
+    <ul class="list-disc pl-5 space-y-1">
+      <li><code>ADSENSE_ENABLED=1</code></li>
+      <li><code>ADSENSE_CLIENT_ID=ca-pub-...</code></li>
+      <li><code>ADSENSE_SLOT_TOP=...</code></li>
+      <li><code>ADSENSE_SLOT_MID=...</code></li>
+    </ul>
+    <p class="text-slate-500">When disabled, ad blocks are hidden automatically.</p>
+  </div>
+
+  <div>
+    <a href="/" class="inline-block bg-slate-900 text-white rounded px-4 py-2">Back to Inspector</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-xl shadow p-6 space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold">Inspection Result</h1>
+    <p class="text-slate-600">Input: <code>{{ result.input_url }}</code></p>
+    {% if result.final_url %}<p class="text-slate-600">Final URL: <code>{{ result.final_url }}</code></p>{% endif %}
+    {% if remaining is not none and not is_paid %}<p class="text-slate-600">Remaining free checks today: {{ remaining }}</p>{% endif %}
+  </div>
+
+  {% if result.error %}
+    <div class="p-3 rounded bg-rose-50 border border-rose-200 text-rose-700">{{ result.error }}</div>
+  {% endif %}
+
+  <div class="grid md:grid-cols-2 gap-4 text-sm">
+    <div class="border rounded p-4"><strong>Status Code:</strong> {{ result.status_code }}</div>
+    <div class="border rounded p-4"><strong>Region:</strong> {{ result.region }}</div>
+    <div class="border rounded p-4"><strong>CF-Cache-Status:</strong> {{ result.cf_cache_status }}</div>
+    <div class="border rounded p-4"><strong>Age:</strong> {{ result.age }}</div>
+    <div class="border rounded p-4"><strong>TTL Hint:</strong> {{ result.ttl_hint }}</div>
+    <div class="border rounded p-4"><strong>Timing:</strong> {{ result.timing_ms }}ms</div>
+    <div class="border rounded p-4"><strong>CDN Caching Happening?</strong> {{ "Yes" if result.cdn_cached else "No" }}</div>
+    <div class="border rounded p-4"><strong>Browser Caching Happening?</strong> {{ "Yes" if result.browser_cache else "No" }}</div>
+  </div>
+
+  <div>
+    <h2 class="font-semibold mb-2">Likely Reasons</h2>
+    <ul class="list-disc pl-6 space-y-1">
+      {% for reason in result.reasons or [] %}
+        <li>{{ reason }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div>
+    <h2 class="font-semibold mb-2">Recommended Fixes</h2>
+    <ul class="list-disc pl-6 space-y-1">
+      {% for fix in result.fixes or [] %}
+        <li>{{ fix }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div>
+    <h2 class="font-semibold mb-2">Raw Headers</h2>
+    <div class="overflow-x-auto border rounded">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-100">
+          <tr><th class="text-left px-3 py-2">Header</th><th class="text-left px-3 py-2">Value</th></tr>
+        </thead>
+        <tbody>
+          {% for k, v in (result.headers or {}).items() %}
+            <tr class="border-t"><td class="px-3 py-2 font-mono">{{ k }}</td><td class="px-3 py-2">{{ v }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <a href="/" class="inline-block bg-slate-900 text-white rounded px-4 py-2">Run another</a>
+</div>
+{% endblock %}
